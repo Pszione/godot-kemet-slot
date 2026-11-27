@@ -17,7 +17,7 @@ A 5×3 slot machine made with **Godot 4.7** (GL Compatibility renderer).
 | `scenes/main/main.tscn` / `main.gd` | Root scene: background, reels, Anubis, spin button, payout logic |
 | `scenes/reel/reel.tscn` / `reel.gd` | A single reel with a looping symbol strip |
 | `scenes/symbol/symbol.tscn` | A single symbol cell with a win animation |
-| `tools/` | Editor-only scripts (Anubis frame baker, tutorial catch-up steps) |
+| `tools/` | Editor-only scripts (Anubis frame baker) |
 | `docs/` | Design notes |
 
 ## Credits

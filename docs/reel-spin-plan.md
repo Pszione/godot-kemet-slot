@@ -48,12 +48,11 @@ await tween.finished
 
 ### Costs and notes
 - About 40 lines of code replace the two clips. `reel.tscn` changes (fewer cells, `spin`/`stop` clips removed).
-- `tools/catch_up/` regenerates the old reel. Don't run `step_06`+ after this change (or update `catch_up.gd`).
 - Done: `class_name Reel` and `Reel.FIRST_VISIBLE_CELL` / `VISIBLE_ROWS` exist; update them (and the tests that use them) with the new layout.
 - Add named constants (`CELL_HEIGHT`, `MAX_SPEED`, `REST_Y`) instead of magic numbers.
 
 ## Related backlog
-- Tutorial step 10: balance and win labels (`catch_up.gd` already has an unused `_label()` helper).
+- Tutorial step 10: balance and win labels (not built yet).
 - Move `pay`/`count_line` into a `RefCounted` class that works on symbol IDs, and unit-test it.
 - `SymbolData` resource (id, texture, payout, weight) instead of comparing textures. Wild is currently 1 in 5.
 - Delete the leftover `new_gd_script.gd`. Run `git init` and add `.DS_Store` to `.gitignore`.
