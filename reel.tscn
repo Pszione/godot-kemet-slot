@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://byvkiltvt1w67"]
+
+[ext_resource type="Script" uid="uid://c1a34ea4qtt8f" path="res://reel.gd" id="1_fgkov"]
+[ext_resource type="PackedScene" uid="uid://cxwqlqjjbhgnp" path="res://symbol.tscn" id="1_yu7nf"]
+[ext_resource type="Texture2D" uid="uid://cnqvwyfxlnyrh" path="res://PNG/symbols/high/high_ankh.png" id="2_tcjkb"]
+[ext_resource type="Texture2D" uid="uid://drqdc0dbfkfhg" path="res://PNG/symbols/high/high_eye.png" id="3_xouo5"]
+[ext_resource type="Texture2D" uid="uid://c6nwq0q5g7ug0" path="res://PNG/symbols/high/high_necklace.png" id="4_f6lew"]
+[ext_resource type="Texture2D" uid="uid://cwldatgm86oxs" path="res://PNG/symbols/high/high_scarab.png" id="5_ajtl2"]
+[ext_resource type="Texture2D" uid="uid://de0o7ffuwfpaq" path="res://PNG/symbols/wild/wild.png" id="6_w60mv"]
+
+[sub_resource type="Animation" id="Animation_tcjkb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Strip:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -906)]
+}
+
+[sub_resource type="Animation" id="Animation_xouo5"]
+length = 0.45
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Strip:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -906), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f6lew"]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Strip:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -836), Vector2(0, -926), Vector2(0, -906)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ajtl2"]
+_data = {
+&"RESET": SubResource("Animation_tcjkb"),
+&"spin": SubResource("Animation_xouo5"),
+&"stop": SubResource("Animation_f6lew")
+}
+
+[node name="Reel" type="Control" unique_id=112824358]
+custom_minimum_size = Vector2(152, 453)
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_fgkov")
+symbols = Array[Texture2D]([ExtResource("2_tcjkb"), ExtResource("3_xouo5"), ExtResource("4_f6lew"), ExtResource("5_ajtl2"), ExtResource("6_w60mv")])
+
+[node name="Strip" type="VBoxContainer" parent="." unique_id=396628921]
+layout_mode = 0
+offset_top = -906.0
+offset_right = 152.0
+offset_bottom = 453.0
+theme_override_constants/separation = 0
+
+[node name="Symbol" parent="Strip" unique_id=1431422388 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="Symbol2" parent="Strip" unique_id=2028221621 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="Symbol3" parent="Strip" unique_id=1609381141 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="Symbol4" parent="Strip" unique_id=1126481915 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="Symbol5" parent="Strip" unique_id=767019434 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="Symbol6" parent="Strip" unique_id=351774088 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="Symbol7" parent="Strip" unique_id=1421641832 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="Symbol8" parent="Strip" unique_id=615561300 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="Symbol9" parent="Strip" unique_id=1086615131 instance=ExtResource("1_yu7nf")]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=281399625]
+libraries/ = SubResource("AnimationLibrary_ajtl2")
