@@ -18,6 +18,12 @@ The developer is learning Godot (background: Flutter, Unity) — explain with Fl
 - Order in scripts: extends → signals → consts → @export → vars → funcs (Godot style guide).
 - Unit tests: few, concise, `should_<x>_when_<y>` naming; keep payout logic testable (pure functions).
 
+## Tests (GUT 9.7.1, `addons/gut/`)
+- Tests live in `test/unit/` (`test_*.gd`, `extends GutTest`); config in `.gutconfig.json`.
+- Editor: GUT panel (bottom dock) > Run All. CLI: `godot --headless -s addons/gut/gut_cmdln.gd`.
+- Tests load the real scenes and set cell textures directly — no doubles of the code under test.
+- They depend on the reel layout (visible cells = `Strip` children 6–8); update them with the reel rework.
+
 ## Notes
 - Running a `catch_up/step_NN.gd` overwrites `main.gd`, `reel.gd` and all `.tscn` files — commit first.
 - Planned reel spin rework (AnimationPlayer → code + Tween): see `docs/reel-spin-plan.md`.
