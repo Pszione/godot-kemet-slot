@@ -2,15 +2,12 @@ extends GutTest
 ## Payout logic in main.gd, tested on the real main scene.
 ## Each test sets the visible symbols itself, so the random fill() doesn't matter.
 
-const MAIN_SCENE := preload("res://main.tscn")
+const MAIN_SCENE := preload("res://scenes/main/main.tscn")
 const ANKH := preload("res://PNG/symbols/high/high_ankh.png")
 const EYE := preload("res://PNG/symbols/high/high_eye.png")
 const NECKLACE := preload("res://PNG/symbols/high/high_necklace.png")
 const SCARAB := preload("res://PNG/symbols/high/high_scarab.png")
 const WILD := preload("res://PNG/symbols/wild/wild.png")
-
-## Visible rows start at this Strip child (see reel.gd get_symbol).
-const FIRST_VISIBLE_CELL := 6
 
 var _main: Control
 
@@ -43,4 +40,4 @@ func test_should_pay_line_bet_times_multiplier_when_one_row_wins() -> void:
 func _set_row(row: int, textures: Array[Texture2D]) -> void:
 	var reels := _main.get_node("%Reels").get_children()
 	for i in reels.size():
-		reels[i].get_node("Strip").get_child(FIRST_VISIBLE_CELL + row).texture = textures[i]
+		reels[i].get_node("Strip").get_child(Reel.FIRST_VISIBLE_CELL + row).texture = textures[i]

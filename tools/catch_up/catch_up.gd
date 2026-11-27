@@ -11,11 +11,11 @@ var auto_run := true
 const PNG := "res://PNG/"
 const FRAMES := "res://art/anubis/anubis_frames.tres"
 const FILES := {
-	"res://main.tscn": 3,
-	"res://symbol.tscn": 5,
-	"res://reel.gd": 6,
-	"res://reel.tscn": 6,
-	"res://main.gd": 8,
+	"res://scenes/main/main.tscn": 3,
+	"res://scenes/symbol/symbol.tscn": 5,
+	"res://scenes/reel/reel.gd": 6,
+	"res://scenes/reel/reel.tscn": 6,
+	"res://scenes/main/main.gd": 8,
 }
 
 
@@ -45,16 +45,16 @@ func _build() -> bool:
 	if step >= 4 and not await _ensure_frames():
 		return false
 	if step >= 5:
-		_save_scene(_symbol(), "res://symbol.tscn")
+		_save_scene(_symbol(), "res://scenes/symbol/symbol.tscn")
 	if step >= 6:
-		_save_script(REEL_CODE, "res://reel.gd")
-		_save_scene(_reel(), "res://reel.tscn")
+		_save_script(REEL_CODE, "res://scenes/reel/reel.gd")
+		_save_scene(_reel(), "res://scenes/reel/reel.tscn")
 	if step >= 8:
 		var code := MAIN_CODE
 		if step >= 9:
 			code = code.replace("func pay() -> int:\n\treturn 0\n", PAY_CODE.substr(PAY_CODE.find("\n") + 1))
-		_save_script(code, "res://main.gd")
-	_save_scene(_main(), "res://main.tscn")
+		_save_script(code, "res://scenes/main/main.gd")
+	_save_scene(_main(), "res://scenes/main/main.tscn")
 	_refresh_editor()
 	return true
 
@@ -65,7 +65,7 @@ func _apply_settings() -> void:
 	ProjectSettings.set_setting("display/window/size/window_width_override", 1280)
 	ProjectSettings.set_setting("display/window/size/window_height_override", 720)
 	ProjectSettings.set_setting("display/window/stretch/mode", "canvas_items")
-	ProjectSettings.set_setting("application/run/main_scene", "res://main.tscn" if step >= 8 else null)
+	ProjectSettings.set_setting("application/run/main_scene", "res://scenes/main/main.tscn" if step >= 8 else null)
 	ProjectSettings.save()
 
 
@@ -116,8 +116,8 @@ func _refresh_editor() -> void:
 	for path in EditorInterface.get_open_scenes():
 		if FileAccess.file_exists(path):
 			EditorInterface.reload_scene_from_path(path)
-	if FileAccess.file_exists("res://main.tscn"):
-		EditorInterface.open_scene_from_path("res://main.tscn")
+	if FileAccess.file_exists("res://scenes/main/main.tscn"):
+		EditorInterface.open_scene_from_path("res://scenes/main/main.tscn")
 
 
 # Scenes
@@ -128,7 +128,7 @@ func _main() -> Control:
 	_full_rect(main)
 	main.set("anchors_preset", Control.PRESET_FULL_RECT)
 	if step >= 8:
-		main.set_script(_load("res://main.gd"))
+		main.set_script(_load("res://scenes/main/main.gd"))
 	if step >= 9:
 		main.set("wild", _texture("symbols/wild/wild.png"))
 
@@ -158,7 +158,7 @@ func _main() -> Control:
 		reels.unique_name_in_owner = true
 		_rect(reels, Vector2(796, 357), Vector2(762, 453))
 		reels.add_theme_constant_override("separation", 0)
-		var reel_scene: PackedScene = _load("res://reel.tscn")
+		var reel_scene: PackedScene = _load("res://scenes/reel/reel.tscn")
 		for i in 5:
 			var reel: Control = _add(reels, reel_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE), "Reel" if i == 0 else "Reel%d" % (i + 1), main)
 			reel.set("layout_mode", 2)
@@ -195,7 +195,7 @@ func _reel() -> Control:
 	reel.name = "Reel"
 	reel.custom_minimum_size = Vector2(152, 453)
 	reel.clip_contents = true
-	reel.set_script(_load("res://reel.gd"))
+	reel.set_script(_load("res://scenes/reel/reel.gd"))
 	var symbols: Array[Texture2D] = []
 	for file in ["high/high_ankh", "high/high_eye", "high/high_necklace", "high/high_scarab", "wild/wild"]:
 		symbols.append(_texture("symbols/%s.png" % file))
@@ -206,7 +206,7 @@ func _reel() -> Control:
 	strip.offset_top = -906
 	strip.offset_right = 152
 	strip.offset_bottom = 453
-	var symbol_scene: PackedScene = _load("res://symbol.tscn")
+	var symbol_scene: PackedScene = _load("res://scenes/symbol/symbol.tscn")
 	for i in 9:
 		var symbol: Control = _add(strip, symbol_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE), "Symbol" if i == 0 else "Symbol%d" % (i + 1), reel)
 		symbol.set("layout_mode", 2)
@@ -281,6 +281,7 @@ func _load(path: String) -> Resource:
 
 
 func _save_scene(root: Node, path: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
 	var packed := PackedScene.new()
 	packed.pack(root)
 	packed.take_over_path(path)
@@ -289,6 +290,7 @@ func _save_scene(root: Node, path: String) -> void:
 
 
 func _save_script(code: String, path: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(code)
 	file.close()
