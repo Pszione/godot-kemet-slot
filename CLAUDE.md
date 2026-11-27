@@ -20,7 +20,7 @@ The developer is learning Godot (background: Flutter, Unity) — explain with Fl
 
 ## Tests (GUT 9.7.1, `addons/gut/`)
 - Tests live in `test/unit/` (`test_*.gd`, `extends GutTest`); config in `.gutconfig.json`.
-- Editor: GUT panel (bottom dock) > Run All. CLI: `godot --headless -s addons/gut/gut_cmdln.gd`.
+- Editor: GUT panel (bottom dock) > Run All. First time per machine: Config > Load > `res://.gutconfig.json` (the panel keeps its own settings). CLI: `godot --headless -s addons/gut/gut_cmdln.gd`.
 - Tests load the real scenes and set cell textures directly — no doubles of the code under test.
 - They depend on the reel layout (visible cells = `Strip` children 6–8); update them with the reel rework.
 
