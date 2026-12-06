@@ -71,16 +71,4 @@ layout_mode = 2
 [node name="Reel5" parent="Reels" unique_id=2011517916 instance=ExtResource("5_lquwl")]
 layout_mode = 2
 
-[node name="SpinButton" type="Button" parent="." unique_id=1375331312]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(220, 90)
-layout_mode = 0
-offset_left = 850.0
-offset_top = 960.0
-offset_right = 1070.0
-offset_bottom = 1050.0
-theme_override_font_sizes/font_size = 44
-text = "SPIN"
-
 [connection signal="animation_finished" from="Anubis" to="." method="_on_anubis_animation_finished"]
-[connection signal="pressed" from="SpinButton" to="." method="_on_spin_button_pressed"]

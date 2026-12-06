@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://rkndsu0i30kd"]
+
+[ext_resource type="LabelSettings" uid="uid://cwoejbw7c545n" path="res://scenes/hud/value_label_settings.tres" id="1_48c2t"]
+[ext_resource type="Script" uid="uid://cl83u14kqw4ju" path="res://scenes/hud/hud.gd" id="1_cgeww"]
+
+[node name="Hud" type="Control" unique_id=387328901]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_cgeww")
+
+[node name="Bar" type="HBoxContainer" parent="." unique_id=661178847]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -114.0
+offset_right = 390.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 60
+
+[node name="BalanceStat" type="VBoxContainer" parent="Bar" unique_id=958263328]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Bar/BalanceStat" unique_id=1238604285]
+layout_mode = 2
+text = "BALANCE"
+horizontal_alignment = 1
+
+[node name="BalanceValue" type="Label" parent="Bar/BalanceStat" unique_id=1226121786]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+text = "0"
+label_settings = ExtResource("1_48c2t")
+horizontal_alignment = 1
+
+[node name="BetStat" type="VBoxContainer" parent="Bar" unique_id=840214077]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Bar/BetStat" unique_id=193916743]
+layout_mode = 2
+text = "BET"
+horizontal_alignment = 1
+
+[node name="BetValue" type="Label" parent="Bar/BetStat" unique_id=341037919]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+text = "0"
+label_settings = ExtResource("1_48c2t")
+horizontal_alignment = 1
+
+[node name="SpinButton" type="Button" parent="Bar" unique_id=1026278087]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 90)
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "SPIN"
+
+[node name="WinStat" type="VBoxContainer" parent="Bar" unique_id=1780148268]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Bar/WinStat" unique_id=182772498]
+layout_mode = 2
+text = "WIN"
+horizontal_alignment = 1
+
+[node name="WinValue" type="Label" parent="Bar/WinStat" unique_id=285278329]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+text = "0"
+label_settings = ExtResource("1_48c2t")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Bar/SpinButton" to="." method="_on_spin_button_pressed"]
