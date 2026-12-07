@@ -7,16 +7,24 @@ const PAYS: Dictionary[int, int] = {3: 2, 4: 5, 5: 10}
 const SPIN_TIME := 0.8
 ## Seconds between each reel stopping.
 const STOP_DELAY := 0.25
+const START_BALANCE = 40
 
 ## Symbol that matches any other symbol.
 @export var wild: Texture2D
 
 var line_bet := 10
+# One payline per visible row.
+var _wallet := Wallet.new(START_BALANCE, line_bet * Reel.VISIBLE_ROWS)
 
 @onready var _reels: HBoxContainer = %Reels
-@onready var _spin_button: Button = %SpinButton
 @onready var _anubis: AnimatedSprite2D = %Anubis
+@onready var _hud: Hud = %Hud
 
+func _ready() -> void:
+	_wallet.balance_changed.connect(_on_wallet_balance_changed)
+	_hud.set_bet(_wallet.bet)
+	_hud.set_balance(_wallet.balance)
+	_hud.set_spin_enabled(_wallet.can_spin())
 
 func spin() -> void:
 	var reels := _reels.get_children()
@@ -56,14 +64,20 @@ func count_line(row: int) -> int:
 		count += 1
 	return count
 
-
-func _on_spin_button_pressed() -> void:
-	_spin_button.disabled = true
+func _on_hud_spin_pressed() -> void:
+	if not _wallet.can_spin():
+		return
+	_hud.set_spin_enabled(false)
+	_wallet.place_bet()
+	_hud.show_win(0) ## ask why?
 	await spin()
 	var win := pay()
-	print("Win: ", win)
-	_spin_button.disabled = false
+	_wallet.add_win(win)
+	_hud.show_win(win)
+	_hud.set_spin_enabled(_wallet.can_spin())
 
+func _on_wallet_balance_changed(balance: int) -> void:
+	_hud.set_balance(balance)
 
 func _on_anubis_animation_finished() -> void:
 	_anubis.play("idle")

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://xivbiepdiitx" path="res://PNG/reel/reel_frame_filled.png" id="3_7mycd"]
 [ext_resource type="SpriteFrames" path="res://art/anubis/anubis_frames.tres" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://byvkiltvt1w67" path="res://scenes/reel/reel.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://rkndsu0i30kd" path="res://scenes/hud/hud.tscn" id="8_yyfjg"]
 
 [node name="Main" type="Control" unique_id=1495282094]
 layout_mode = 3
@@ -71,4 +72,9 @@ layout_mode = 2
 [node name="Reel5" parent="Reels" unique_id=2011517916 instance=ExtResource("5_lquwl")]
 layout_mode = 2
 
+[node name="Hud" parent="." unique_id=387328901 instance=ExtResource("8_yyfjg")]
+unique_name_in_owner = true
+layout_mode = 1
+
 [connection signal="animation_finished" from="Anubis" to="." method="_on_anubis_animation_finished"]
+[connection signal="spin_pressed" from="Hud" to="." method="_on_hud_spin_pressed"]
