@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SlotMath" format=3]
+
+[ext_resource type="Script" path="res://core/slot_math.gd" id="1_math"]
+
+[resource]
+script = ExtResource("1_math")
+reel_strips = Array[PackedStringArray]([PackedStringArray("necklace", "wild", "eye", "scarab", "ankh", "eye", "scarab", "ankh", "ankh", "necklace", "ankh", "necklace", "ankh", "wild", "necklace", "eye", "necklace", "ankh", "scarab", "scarab"), PackedStringArray("scarab", "ankh", "eye", "wild", "necklace", "ankh", "eye", "ankh", "eye", "necklace", "necklace", "scarab", "scarab", "scarab", "necklace", "ankh", "necklace", "ankh", "wild", "ankh"), PackedStringArray("necklace", "necklace", "eye", "necklace", "wild", "eye", "scarab", "ankh", "ankh", "necklace", "scarab", "ankh", "necklace", "scarab", "eye", "ankh", "scarab", "eye", "ankh", "ankh"), PackedStringArray("necklace", "ankh", "necklace", "ankh", "eye", "eye", "ankh", "scarab", "ankh", "ankh", "scarab", "necklace", "wild", "necklace", "scarab", "scarab", "ankh", "eye", "eye", "necklace"), PackedStringArray("eye", "wild", "necklace", "scarab", "ankh", "eye", "eye", "scarab", "ankh", "necklace", "necklace", "ankh", "scarab", "ankh", "ankh", "eye", "scarab", "ankh", "necklace", "necklace")])
+pays = Dictionary[String, PackedInt32Array]({
+"ankh": PackedInt32Array(3, 8, 20),
+"eye": PackedInt32Array(6, 20, 50),
+"necklace": PackedInt32Array(3, 10, 25),
+"scarab": PackedInt32Array(5, 12, 40),
+"wild": PackedInt32Array(10, 40, 100)
+})
+wild = "wild"
+line_bet = 10
