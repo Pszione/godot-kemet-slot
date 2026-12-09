@@ -7,10 +7,10 @@ var _rng := RandomNumberGenerator.new()
 
 ## A negative seed means "random seed".
 func _init(seed_value: int = -1) -> void:
-    if seed_value >= 0:
-        _rng.seed = seed_value
-    else:
-        _rng.randomize()
+	if seed_value >= 0:
+		_rng.seed = seed_value
+	else:
+		_rng.randomize()
 
 func next_int(max_exclusive: int) -> int:
-    return _rng.randi_range(0, max_exclusive - 1)
+	return _rng.randi_range(0, max_exclusive - 1)
