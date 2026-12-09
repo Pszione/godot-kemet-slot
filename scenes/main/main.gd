@@ -7,7 +7,7 @@ const PAYS: Dictionary[int, int] = {3: 2, 4: 5, 5: 10}
 const SPIN_TIME := 0.8
 ## Seconds between each reel stopping.
 const STOP_DELAY := 0.25
-const START_BALANCE = 1000
+const START_BALANCE := 1000
 
 ## Symbol that matches any other symbol.
 @export var wild: Texture2D

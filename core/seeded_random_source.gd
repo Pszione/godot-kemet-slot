@@ -5,7 +5,7 @@ extends RandomSource
 
 var _rng := RandomNumberGenerator.new()
 
-## A negative seds means "random seed".
+## A negative seed means "random seed".
 func _init(seed_value: int = -1) -> void:
     if seed_value >= 0:
         _rng.seed = seed_value
