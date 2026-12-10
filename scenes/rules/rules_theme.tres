@@ -5,6 +5,12 @@ bg_color = Color(0.12941177, 0.07058824, 0.16862746, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.9607843, 0.8392157, 0.48235294, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [resource]
 Button/font_sizes/font_size = 30
