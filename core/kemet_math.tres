@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="SlotMath" format=3]
+[gd_resource type="Resource" script_class="SlotMath" format=3 uid="uid://b4jvoefb4l7v5"]
 
-[ext_resource type="Script" path="res://core/slot_math.gd" id="1_math"]
+[ext_resource type="Script" uid="uid://cbfgxr61j01pb" path="res://core/slot_math.gd" id="1_math"]
 
 [resource]
 script = ExtResource("1_math")
@@ -12,5 +12,3 @@ pays = Dictionary[String, PackedInt32Array]({
 "scarab": PackedInt32Array(5, 12, 40),
 "wild": PackedInt32Array(10, 40, 100)
 })
-wild = "wild"
-line_bet = 10

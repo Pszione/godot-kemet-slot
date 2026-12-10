@@ -6,12 +6,21 @@ const MAIN_SCENE := preload("res://scenes/main/main.tscn")
 ## Longer than a full spin (SPIN_TIME + 5 x STOP_DELAY = 2.05 s).
 const MAX_SPIN_WAIT := 3.0
 
+const SAVE_PATH := "user://test_main_state.json"
+
 var _hud: Hud
 
 
 func before_each() -> void:
-	var main: Control = add_child_autofree(MAIN_SCENE.instantiate())
+	GameStore.new(SAVE_PATH).clear()
+	var main: Control = MAIN_SCENE.instantiate()
+	main.save_path = SAVE_PATH
+	add_child_autofree(main)
 	_hud = main.get_node("%Hud")
+
+
+func after_each() -> void:
+	GameStore.new(SAVE_PATH).clear()
 
 
 func test_should_show_start_balance_and_bet_when_ready() -> void:

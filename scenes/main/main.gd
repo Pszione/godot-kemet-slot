@@ -1,83 +1,81 @@
 extends Control
-## Game root: spins the reels and pays the 3 horizontal lines, left to right.
+## Game root: shows what the SlotMachine decides. Holds no game rules.
 
-## Matching symbols in a line -> line bet multiplier.
-const PAYS: Dictionary[int, int] = {3: 2, 4: 5, 5: 10}
 ## Seconds all reels spin before the first one stops.
 const SPIN_TIME := 0.8
 ## Seconds between each reel stopping.
 const STOP_DELAY := 0.25
 const START_BALANCE := 1000
+const MATH: SlotMath = preload("res://core/kemet_math.tres")
 
-## Symbol that matches any other symbol.
-@export var wild: Texture2D
+## Picture shown for each symbol ID in the math data.
+@export var symbol_textures: Dictionary[String, Texture2D] = {}
 
-var line_bet := 10
-# One payline per visible row.
-var _wallet := Wallet.new(START_BALANCE, line_bet * Reel.VISIBLE_ROWS)
+## Where the machine state is saved. Tests point it at their own file.
+var save_path := GameStore.DEFAULT_PATH
+
+var _machine: SlotMachine
 
 @onready var _reels: HBoxContainer = %Reels
 @onready var _anubis: AnimatedSprite2D = %Anubis
 @onready var _hud: Hud = %Hud
 
 func _ready() -> void:
-	_wallet.balance_changed.connect(_on_wallet_balance_changed)
-	_hud.set_bet(_wallet.bet)
-	_hud.set_balance(_wallet.balance)
-	_hud.set_spin_enabled(_wallet.can_spin())
+	var engine := SlotEngine.new(MATH, SeededRandomSource.new())
+	_machine = SlotMachine.new(engine, GameStore.new(save_path), START_BALANCE, MATH.spin_bet())
+	_machine.wallet.balance_changed.connect(_on_wallet_balance_changed)
+	_hud.set_bet(_machine.wallet.bet)
+	_hud.set_balance(_machine.wallet.balance)
+	if _machine.state == SlotMachine.State.SPINNING:
+		_play(_machine.current)
+	else:
+		_hud.set_spin_enabled(_machine.wallet.can_spin())
 
-func spin() -> void:
+## Spins the reels to the result, then lets the machine pay it.
+func _play(result: SpinResult) -> void:
+	_hud.set_spin_enabled(false)
+	_hud.show_win(0)
+	await _spin_reels(result)
+	_show_wins(result)
+	_machine.finish_spin()
+	_hud.show_win(result.total_win())
+	_hud.set_spin_enabled(_machine.wallet.can_spin())
+
+
+func _spin_reels(result: SpinResult) -> void:
 	var reels := _reels.get_children()
 	for reel: Reel in reels:
 		reel.spin()
 	await get_tree().create_timer(SPIN_TIME).timeout
-	for reel: Reel in reels:
-		reel.stop()
+	for i in reels.size():
+		(reels[i] as Reel).stop_on(_textures(result.grid[i]))
 		await get_tree().create_timer(STOP_DELAY).timeout
 
 
-## Highlights the winning symbols and returns the total win of all rows.
-func pay() -> int:
-	var win := 0
-	for row in Reel.VISIBLE_ROWS:
-		var count := count_line(row)
-		if count >= 3:
-			win += line_bet * PAYS[count]
-			for i in count:
-				(_reels.get_child(i) as Reel).highlight(row)
-	if win > 0:
+func _show_wins(result: SpinResult) -> void:
+	for line_win in result.line_wins:
+		for i in line_win.count:
+			(_reels.get_child(i) as Reel).highlight(line_win.row)
+	if not result.line_wins.is_empty():
 		_anubis.play("action")
-	return win
 
 
-## Returns how many symbols match from the leftmost reel. Wilds match anything.
-func count_line(row: int) -> int:
-	var target: Texture2D = null
-	var count := 0
-	for reel: Reel in _reels.get_children():
-		var symbol := reel.get_symbol(row)
-		if symbol != wild:
-			if target == null:
-				target = symbol
-			elif symbol != target:
-				break
-		count += 1
-	return count
+func _textures(symbols: PackedStringArray) -> Array[Texture2D]:
+	var textures: Array[Texture2D] = []
+	for symbol in symbols:
+		textures.append(symbol_textures[symbol])
+	return textures
+
 
 func _on_hud_spin_pressed() -> void:
-	if not _wallet.can_spin():
-		return
-	_hud.set_spin_enabled(false)
-	_wallet.place_bet()
-	_hud.show_win(0) ## ask why?
-	await spin()
-	var win := pay()
-	_wallet.add_win(win)
-	_hud.show_win(win)
-	_hud.set_spin_enabled(_wallet.can_spin())
+	var result := _machine.start_spin()
+	if result:
+		_play(result)
+
 
 func _on_wallet_balance_changed(balance: int) -> void:
 	_hud.set_balance(balance)
+
 
 func _on_anubis_animation_finished() -> void:
 	_anubis.play("idle")
