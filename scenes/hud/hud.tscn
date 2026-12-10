@@ -30,6 +30,7 @@ theme_override_constants/separation = 60
 [node name="RulesButton" type="Button" parent="Bar" unique_id=40665338]
 custom_minimum_size = Vector2(160, 90)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 32
 text = "PAYS INFO"
 
@@ -69,6 +70,7 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 90)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 44
 text = "SPIN"
 

@@ -38,6 +38,27 @@ func test_should_charge_bet_and_lock_spin_until_reels_stop_when_spin_pressed() -
 	var unlocked: bool = await wait_until(func() -> bool: return not spin_button.disabled, MAX_SPIN_WAIT)
 	assert_true(unlocked, "Spin should unlock after the reels stop")
 
+func test_should_spin_when_space_is_pressed() -> void:
+	_press_space()
+	await wait_process_frames(2)
+
+	assert_eq(_label_text("%BalanceValue"), "970")
+
+
+func test_should_not_spin_when_space_is_pressed_while_rules_are_open() -> void:
+	_hud.rules_pressed.emit()
+
+	_press_space()
+	await wait_process_frames(2)
+
+	assert_eq(_label_text("%BalanceValue"), "1000")
+
+
+func _press_space() -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = KEY_SPACE
+	event.pressed = true
+	Input.parse_input_event(event)
 
 func _label_text(unique_name: String) -> String:
 	return (_hud.get_node(unique_name) as Label).text

@@ -82,7 +82,12 @@ func _on_wallet_balance_changed(balance: int) -> void:
 func _on_anubis_animation_finished() -> void:
 	_anubis.play("idle")
 
-
+## Space (the "spin" action) spins like the SPIN button, unless the rules are open.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("spin") and not _rules.visible:
+		get_viewport().set_input_as_handled()
+		_on_hud_spin_pressed()
+		
 ## The rules can be read any time the reels aren't moving.
 func _on_hud_rules_pressed() -> void:
 	if _machine.state == SlotMachine.State.IDLE:
