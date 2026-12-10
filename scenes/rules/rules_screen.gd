@@ -11,7 +11,7 @@ const FADE_TIME := 0.2
 
 @onready var _pay_grid: GridContainer = %PayGrid
 @onready var _rules_text: RichTextLabel = %RulesText
-@onready var _close_button: Button = %CloseButton
+
 
 func _ready() -> void:
 	hide()
@@ -32,7 +32,9 @@ func open() -> void:
 	show()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, FADE_TIME)
-	_close_button.grab_focus()
+	# Nothing focused: no outline for mouse players, and Enter can't press a
+	# button behind this screen. Tab still moves focus to CLOSE.
+	get_viewport().gui_release_focus()
 
 
 func close() -> void:
