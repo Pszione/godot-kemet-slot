@@ -13,18 +13,16 @@ const ROWS := 3
 @export var pays: Dictionary[String, PackedInt32Array] = {}
 ## Symbol that matches any other symbol.
 @export var wild := "wild"
+@export var bet_levels := PackedInt32Array([1, 2, 5, 10])
+## Line bet at the first start. Must be one of bet_levels.
 @export var line_bet := 10
 
 
-func spin_bet() -> int:
-	return line_bet * ROWS
-
-
-## What 3, 4 and 5 of a symbol pay, in credits at the current line bet.
-func line_pays(symbol: String) -> PackedInt32Array:
+## What 3, 4 and 5 of a symbol pay, in credits, at the given line bet.
+func line_pays(symbol: String, for_line_bet: int) -> PackedInt32Array:
 	var credits := PackedInt32Array()
 	for multiplier in pays[symbol]:
-		credits.append(multiplier * line_bet)
+		credits.append(multiplier * for_line_bet)
 	return credits
 
 

@@ -10,11 +10,13 @@ var _engine: SlotEngine
 var _reel_counts: Array[Dictionary] = []
 var _paid := 0
 var _hits := 0
+var _line_bet := 0
 
 
 func _initialize() -> void:
 	var math: SlotMath = load(MATH_PATH)
 	_engine = SlotEngine.new(math, SeededRandomSource.new(1))
+	_line_bet = math.line_bet
 	var combinations := 1
 	for strip in math.reel_strips:
 		combinations *= strip.size()
@@ -32,7 +34,7 @@ func _initialize() -> void:
 ## Tries every symbol on each reel; weight = combinations giving this line.
 func _walk(reel: int, line: PackedStringArray, weight: int) -> void:
 	if reel == _reel_counts.size():
-		var line_win := _engine.evaluate_line(line)
+		var line_win := _engine.evaluate_line(line, _line_bet)
 		if line_win:
 			_paid += weight * line_win.amount
 			_hits += weight

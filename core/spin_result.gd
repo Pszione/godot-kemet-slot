@@ -22,6 +22,8 @@ var stops := PackedInt32Array()
 ## Visible symbols per reel, top row first.
 var grid: Array[PackedStringArray] = []
 var line_wins: Array[LineWin] = []
+## The line bet this spin was played at; every win is a multiple of it.
+var line_bet := 0
 
 
 func total_win() -> int:

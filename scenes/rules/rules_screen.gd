@@ -16,16 +16,17 @@ const FADE_TIME := 0.2
 func _ready() -> void:
 	hide()
 
-## Builds the pay table and rules from the math. Call once, before opening.
-func setup(math: SlotMath, textures: Dictionary[String, Texture2D]) -> void:
+## Builds the pay table and rules from the math, at the player's current line
+## bet. Call before each open, so the pays shown match the bet.
+func setup(math: SlotMath, textures: Dictionary[String, Texture2D], line_bet: int) -> void:
 	for child in _pay_grid.get_children():
 		_pay_grid.remove_child(child)
 		child.queue_free()
 	for symbol in math.symbols_by_top_pay():
 		var row: PayRow = PAY_ROW_SCENE.instantiate()
 		_pay_grid.add_child(row)
-		row.show_pays(textures[symbol], math.line_pays(symbol))
-	_rules_text.text = _rules_bbcode(math)
+		row.show_pays(textures[symbol], math.line_pays(symbol, line_bet))
+	_rules_text.text = _rules_bbcode(math, line_bet)
 
 
 func open() -> void:
@@ -52,14 +53,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 
 
-func _rules_bbcode(math: SlotMath) -> String:
+func _rules_bbcode(math: SlotMath, line_bet: int) -> String:
 	var rules := PackedStringArray([
-		"Each spin bets %d credits: %d lines × %d credits." % [math.spin_bet(), SlotMath.ROWS, math.line_bet],
+		"Each spin bets %d credits (%d per line on %d lines)." % [line_bet * SlotMath.ROWS, line_bet, SlotMath.ROWS],
+		"Choose a line bet of %s credits with − and +. The odds are the same at every bet." % ", ".join(Array(math.bet_levels).map(str)),
 		"Each row is a line. A line pays when 3 or more matching symbols run from the first reel, left to right.",
 		"Each line pays once. Wins on different lines are added together.",
 		"WILD matches every symbol. A line of only WILDs pays the WILD pays.",
 		"All pays are in credits.",
-		"Malfunction voids all pays and plays.",
 	])
 	return "[ul]%s[/ul]" % "\n".join(rules)
 

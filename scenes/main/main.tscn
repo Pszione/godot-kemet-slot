@@ -92,5 +92,7 @@ unique_name_in_owner = true
 layout_mode = 1
 
 [connection signal="animation_finished" from="Anubis" to="." method="_on_anubis_animation_finished"]
+[connection signal="bet_down_pressed" from="Hud" to="." method="_on_hud_bet_down_pressed"]
+[connection signal="bet_up_pressed" from="Hud" to="." method="_on_hud_bet_up_pressed"]
 [connection signal="rules_pressed" from="Hud" to="." method="_on_hud_rules_pressed"]
 [connection signal="spin_pressed" from="Hud" to="." method="_on_hud_spin_pressed"]

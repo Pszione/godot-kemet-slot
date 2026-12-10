@@ -18,7 +18,7 @@ func test_should_list_symbols_from_biggest_pay_in_credits_when_set_up() -> void:
 	}
 	var rules: RulesScreen = add_child_autofree(RULES_SCENE.instantiate())
 
-	rules.setup(math, {"ankh": ANKH, "eye": EYE, "wild": WILD})
+	rules.setup(math, {"ankh": ANKH, "eye": EYE, "wild": WILD}, 10)
 
 	var rows := rules.get_node("%PayGrid").get_children()
 	assert_eq(rows.size(), 3)

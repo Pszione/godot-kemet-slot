@@ -6,7 +6,7 @@ const SPIN_TIME := 0.8
 ## Seconds between each reel stopping.
 const STOP_DELAY := 0.25
 const START_BALANCE := 1000
-const MATH: SlotMath = preload("res://core/kemet_math.tres")
+var _math: SlotMath = preload("res://core/kemet_math.tres")
 
 ## Picture shown for each symbol ID in the math data.
 @export var symbol_textures: Dictionary[String, Texture2D] = {}
@@ -22,26 +22,25 @@ var _machine: SlotMachine
 @onready var _rules: RulesScreen = %RulesScreen
 
 func _ready() -> void:
-	var engine := SlotEngine.new(MATH, SeededRandomSource.new())
-	_machine = SlotMachine.new(engine, GameStore.new(save_path), START_BALANCE, MATH.spin_bet())
+	var engine := SlotEngine.new(_math, SeededRandomSource.new())
+	_machine = SlotMachine.new(engine, GameStore.new(save_path), START_BALANCE, _math.line_bet)
 	_machine.wallet.balance_changed.connect(_on_wallet_balance_changed)
 	_hud.set_bet(_machine.wallet.bet)
 	_hud.set_balance(_machine.wallet.balance)
-	_rules.setup(MATH, symbol_textures)
 	if _machine.state == SlotMachine.State.SPINNING:
 		_play(_machine.current)
 	else:
-		_hud.set_spin_enabled(_machine.wallet.can_spin())
+		_update_controls()
 
 ## Spins the reels to the result, then lets the machine pay it.
 func _play(result: SpinResult) -> void:
-	_hud.set_spin_enabled(false)
+	_update_controls()
 	_hud.show_win(0)
 	await _spin_reels(result)
 	_show_wins(result)
 	_machine.finish_spin()
 	_hud.show_win(result.total_win())
-	_hud.set_spin_enabled(_machine.wallet.can_spin())
+	_update_controls()
 
 
 func _spin_reels(result: SpinResult) -> void:
@@ -91,4 +90,29 @@ func _unhandled_input(event: InputEvent) -> void:
 ## The rules can be read any time the reels aren't moving.
 func _on_hud_rules_pressed() -> void:
 	if _machine.state == SlotMachine.State.IDLE:
+		_rules.setup(_math, symbol_textures, _machine.line_bet)
 		_rules.open()
+
+## Enables SPIN and the bet buttons only when they can do something.
+func _update_controls() -> void:
+	var idle := _machine.state == SlotMachine.State.IDLE
+	var level := _math.bet_levels.find(_machine.line_bet)
+	_hud.set_spin_enabled(idle and _machine.wallet.can_spin())
+	_hud.set_bet_enabled(idle and level > 0, idle and level < _math.bet_levels.size() - 1)
+
+
+## Moves one bet level down (-1) or up (+1), staying within the levels.
+func _change_bet(step: int) -> void:
+	var levels := _math.bet_levels
+	var level := clampi(levels.find(_machine.line_bet) + step, 0, levels.size() - 1)
+	if _machine.set_line_bet(levels[level]):
+		_hud.set_bet(_machine.wallet.bet)
+		_update_controls()
+
+
+func _on_hud_bet_down_pressed() -> void:
+	_change_bet(-1)
+
+
+func _on_hud_bet_up_pressed() -> void:
+	_change_bet(1)

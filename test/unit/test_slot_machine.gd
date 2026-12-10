@@ -41,8 +41,26 @@ func test_should_pay_once_when_finish_is_called_twice() -> void:
 	assert_eq(machine.wallet.balance, 1270)
 	assert_eq(_new_machine(99).wallet.balance, 1270, "the paid balance should be saved")
 
+func test_should_pay_at_chosen_bet_when_restarted_mid_spin() -> void:
+	var machine := _new_machine(7)
+	machine.set_line_bet(2)
+	machine.start_spin()
+
+	var restarted := _new_machine(99)
+	restarted.finish_spin()
+
+	# Spin bet 2 x 3 lines = 6. Each line pays 2 x 10 = 20, three lines = 60.
+	assert_eq(restarted.wallet.balance, 1054)
+
+
+func test_should_not_change_bet_when_spinning() -> void:
+	var machine := _new_machine(7)
+	machine.start_spin()
+
+	assert_false(machine.set_line_bet(2))
+	assert_eq(machine.line_bet, 10)
 
 ## A different seed per "boot" proves a restart doesn't pick a new outcome.
 func _new_machine(seed_value: int) -> SlotMachine:
 	var engine := SlotEngine.new(_math, SeededRandomSource.new(seed_value))
-	return SlotMachine.new(engine, GameStore.new(SAVE_PATH), 1000, 30)
+	return SlotMachine.new(engine, GameStore.new(SAVE_PATH), 1000, 10)
