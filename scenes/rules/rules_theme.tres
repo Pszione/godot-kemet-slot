@@ -1,0 +1,15 @@
+[gd_resource type="Theme" format=3 uid="uid://biabnv8uy1vp5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmq7l"]
+bg_color = Color(0.12941177, 0.07058824, 0.16862746, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+
+[resource]
+Button/font_sizes/font_size = 30
+Label/colors/font_color = Color(0.9607843, 0.8392157, 0.48235294, 1)
+Label/font_sizes/font_size = 30
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_pmq7l")
+RichTextLabel/colors/default_color = Color(0.9490196, 0.92156863, 0.8509804, 1)
+RichTextLabel/font_sizes/normal_font_size = 26

@@ -4,7 +4,9 @@ extends Control
 ## Bottom bar: shows balance, bet and win, and owns the Spin button.
 ## Display only. The money rules live in Wallet and main.gd.
 
+signal rules_pressed
 signal spin_pressed
+
 
 ## Seconds the win takes to count up.
 const WIN_COUNT_TIME := 0.6
@@ -41,3 +43,7 @@ func _set_win_text(value: int) -> void:
 
 func _on_spin_button_pressed() -> void:
 	spin_pressed.emit()
+
+
+func _on_rules_button_pressed() -> void:
+	rules_pressed.emit()

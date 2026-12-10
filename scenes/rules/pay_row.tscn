@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bdcu0xqadag47"]
+
+[ext_resource type="Script" uid="uid://ci8qd2eh0f5js" path="res://scenes/rules/pay_row.gd" id="1_e11si"]
+
+[node name="PayRow" type="HBoxContainer" unique_id=519842502]
+theme_override_constants/separation = 24
+script = ExtResource("1_e11si")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=380754141]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pays" type="Label" parent="." unique_id=758828861]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "5× 0
+4× 0
+3× 0"
+vertical_alignment = 1

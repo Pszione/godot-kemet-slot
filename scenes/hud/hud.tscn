@@ -27,6 +27,12 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 60
 
+[node name="RulesButton" type="Button" parent="Bar" unique_id=40665338]
+custom_minimum_size = Vector2(160, 90)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PAYS INFO"
+
 [node name="BalanceStat" type="VBoxContainer" parent="Bar" unique_id=958263328]
 layout_mode = 2
 
@@ -82,4 +88,5 @@ text = "0"
 label_settings = ExtResource("1_48c2t")
 horizontal_alignment = 1
 
+[connection signal="pressed" from="Bar/RulesButton" to="." method="_on_rules_button_pressed"]
 [connection signal="pressed" from="Bar/SpinButton" to="." method="_on_spin_button_pressed"]

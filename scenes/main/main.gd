@@ -19,6 +19,7 @@ var _machine: SlotMachine
 @onready var _reels: HBoxContainer = %Reels
 @onready var _anubis: AnimatedSprite2D = %Anubis
 @onready var _hud: Hud = %Hud
+@onready var _rules: RulesScreen = %RulesScreen
 
 func _ready() -> void:
 	var engine := SlotEngine.new(MATH, SeededRandomSource.new())
@@ -26,6 +27,7 @@ func _ready() -> void:
 	_machine.wallet.balance_changed.connect(_on_wallet_balance_changed)
 	_hud.set_bet(_machine.wallet.bet)
 	_hud.set_balance(_machine.wallet.balance)
+	_rules.setup(MATH, symbol_textures)
 	if _machine.state == SlotMachine.State.SPINNING:
 		_play(_machine.current)
 	else:
@@ -79,3 +81,9 @@ func _on_wallet_balance_changed(balance: int) -> void:
 
 func _on_anubis_animation_finished() -> void:
 	_anubis.play("idle")
+
+
+## The rules can be read any time the reels aren't moving.
+func _on_hud_rules_pressed() -> void:
+	if _machine.state == SlotMachine.State.IDLE:
+		_rules.open()

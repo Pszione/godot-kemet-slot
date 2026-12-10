@@ -4,13 +4,14 @@
 [ext_resource type="Script" uid="uid://b7hio53leghid" path="res://scenes/main/main.gd" id="1_7mycd"]
 [ext_resource type="Texture2D" uid="uid://de0o7ffuwfpaq" path="res://PNG/symbols/wild/wild.png" id="2_272bh"]
 [ext_resource type="Texture2D" uid="uid://cnqvwyfxlnyrh" path="res://PNG/symbols/high/high_ankh.png" id="2_blune"]
-[ext_resource type="Texture2D" uid="uid://ben5xain3kakx" path="res://PNG/logo/logo_long.png" id="2_lquwl"]
-[ext_resource type="Texture2D" uid="uid://xivbiepdiitx" path="res://PNG/reel/reel_frame_filled.png" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://drqdc0dbfkfhg" path="res://PNG/symbols/high/high_eye.png" id="3_th5th"]
 [ext_resource type="Texture2D" uid="uid://c6nwq0q5g7ug0" path="res://PNG/symbols/high/high_necklace.png" id="4_7smn1"]
+[ext_resource type="Texture2D" uid="uid://cwldatgm86oxs" path="res://PNG/symbols/high/high_scarab.png" id="5_raeie"]
+[ext_resource type="Texture2D" uid="uid://ben5xain3kakx" path="res://PNG/logo/logo_long.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://xivbiepdiitx" path="res://PNG/reel/reel_frame_filled.png" id="3_7mycd"]
 [ext_resource type="SpriteFrames" path="res://art/anubis/anubis_frames.tres" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://byvkiltvt1w67" path="res://scenes/reel/reel.tscn" id="5_lquwl"]
-[ext_resource type="Texture2D" uid="uid://cwldatgm86oxs" path="res://PNG/symbols/high/high_scarab.png" id="5_raeie"]
+[ext_resource type="PackedScene" uid="uid://tdfmwjt1fqu5" path="res://scenes/rules/rules_screen.tscn" id="8_b1x3f"]
 [ext_resource type="PackedScene" uid="uid://rkndsu0i30kd" path="res://scenes/hud/hud.tscn" id="8_yyfjg"]
 
 [node name="Main" type="Control" unique_id=1495282094]
@@ -86,5 +87,10 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 1
 
+[node name="RulesScreen" parent="." unique_id=286518162 instance=ExtResource("8_b1x3f")]
+unique_name_in_owner = true
+layout_mode = 1
+
 [connection signal="animation_finished" from="Anubis" to="." method="_on_anubis_animation_finished"]
+[connection signal="rules_pressed" from="Hud" to="." method="_on_hud_rules_pressed"]
 [connection signal="spin_pressed" from="Hud" to="." method="_on_hud_spin_pressed"]

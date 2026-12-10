@@ -18,3 +18,18 @@ const ROWS := 3
 
 func spin_bet() -> int:
 	return line_bet * ROWS
+
+
+## What 3, 4 and 5 of a symbol pay, in credits at the current line bet.
+func line_pays(symbol: String) -> PackedInt32Array:
+	var credits := PackedInt32Array()
+	for multiplier in pays[symbol]:
+		credits.append(multiplier * line_bet)
+	return credits
+
+
+## Symbol IDs from the biggest 5-of-a-kind pay to the smallest.
+func symbols_by_top_pay() -> PackedStringArray:
+	var symbols := pays.keys()
+	symbols.sort_custom(func(a: String, b: String) -> bool: return pays[a][2] > pays[b][2])
+	return PackedStringArray(symbols)
