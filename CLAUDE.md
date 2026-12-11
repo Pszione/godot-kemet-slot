@@ -4,6 +4,7 @@ Godot 4.7 (GL Compatibility) 5x3 slot machine, built by following a step-based t
 The developer is learning Godot (background: Flutter, Unity) — explain with Flutter/Unity comparisons.
 
 ## Structure
+- `core/` — game-agnostic outcome logic (no nodes): `SlotMath` (data, `kemet_math.tres`), `SlotEngine`, `SpinResult`, `SlotMachine` (state + save via `GameStore`), `RandomSource`.
 - `scenes/<feature>/` — each scene sits next to its script (Godot's group-by-feature layout).
 - `scenes/main/main.tscn` / `main.gd` — root `Control`: background, logo, reel frame, Anubis (`AnimatedSprite2D`), `%Reels` (HBox of 5 reels), `%SpinButton`. Owns spin sequencing and payout (`pay`, `count_line`).
 - `scenes/reel/reel.tscn` / `reel.gd` (`class_name Reel`) — one reel: clipped `Control` with a 9-cell `Strip` (VBox) animated by `AnimationPlayer` (`spin` loops, `stop` bounces). Visible rows are strip cells 6–8 (`Reel.FIRST_VISIBLE_CELL`, `Reel.VISIBLE_ROWS`); cells 0–2 mirror them so the loop is seamless.
@@ -26,4 +27,5 @@ The developer is learning Godot (background: Flutter, Unity) — explain with Fl
 - They depend on the reel layout (visible cells via `Reel.FIRST_VISIBLE_CELL`); update them with the reel rework.
 
 ## Notes
+- Roadmap (shared slot kit, abstract `SlotSymbol`, signals/presentation steps): see `docs/roadmap.md`.
 - Planned reel spin rework (AnimationPlayer → code + Tween): see `docs/reel-spin-plan.md`.
